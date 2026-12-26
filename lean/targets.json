@@ -9,5 +9,33 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261226-032113-E4FB-SzymkowiakMinimumAdmissibleCubeDiameters",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "a1fbc7616ccd0b7be25049147acc9dcc83b515b720c57e5f66b95c1e175123cf",
+      "source": {
+        "revision": "3e1acc8b0bce5e9af9dfffe5a172d72ed8aa9a3d",
+        "path": "README.md",
+        "sha256": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643",
+        "authors": [
+          "Jacek Szymkowiak"
+        ],
+        "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines two and three, the first seven minimum diameters.",
+        "prior_credit": "Jacek Szymkowiak established the seven minimum diameters by exhaustive search in Minimal admissible Hilbert cubes."
+      },
+      "reading": {
+        "en": {
+          "statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nFor $n=1,\\ldots,7$, the values of $a(n)$ are respectively $2,8,32,82,302,1238,7792$.",
+          "title": "Minimum diameters of admissible Hilbert cubes through dimension seven",
+          "value": "Each listed value requires a construction and the exclusion of every smaller diameter."
+        },
+        "zh": {
+          "statement": "设 $n\\ge1$，$A$ 是由 $n$ 个正整数组成的集合。记 $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$，要求 $|H(A)|=2^n$。若对每个素数 $p$，$H(A)$ 至少漏掉一个模 $p$ 的剩余类，就称这个立方体可容许。记这类可容许立方体的最小直径 $\\sum_{x\\in A}x$ 为 $a(n)$。\n\n当 $n=1,\\ldots,7$ 时，$a(n)$ 依次为 $2,8,32,82,302,1238,7792$。",
+          "title": "前七维可容许希尔伯特立方体的最小直径",
+          "value": "每个数值都需要给出达到它的例子，并排除更小的直径。"
+        }
+      }
+    }
+  }
 }
