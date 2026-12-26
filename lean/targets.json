@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "a1fbc7616ccd0b7be25049147acc9dcc83b515b720c57e5f66b95c1e175123cf",
-      "source": {
-        "revision": "3e1acc8b0bce5e9af9dfffe5a172d72ed8aa9a3d",
-        "path": "README.md",
-        "sha256": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643",
-        "authors": [
-          "Jacek Szymkowiak"
-        ],
-        "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines two and three, the first seven minimum diameters.",
-        "prior_credit": "Jacek Szymkowiak established the seven minimum diameters by exhaustive search in Minimal admissible Hilbert cubes."
-      },
       "reading": {
         "en": {
           "statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nFor $n=1,\\ldots,7$, the values of $a(n)$ are respectively $2,8,32,82,302,1238,7792$.",
@@ -35,7 +23,43 @@
           "title": "前七维可容许希尔伯特立方体的最小直径",
           "value": "每个数值都需要给出达到它的例子，并排除更小的直径。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "The list begins at dimension one and includes dimension seven. No claim for dimension eight is included.",
+        "correspondence": {
+          "conclusion": "Each of the seven diameters is attained and bounds all eligible diameters below.",
+          "correspondence": "The position in the list plus one is the dimension. Each row requires an admissible witness and a lower bound on every admissible set of axes.",
+          "definitions": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+          "hypotheses": "The empty sum is $0$. Axes are distinct positive integers, listed in increasing order. A missing residue may depend on $p$.",
+          "reviewer": "site-review-z6z8CExbFW9x4Ph141VyqiRFd2F6wB9zbjquo1vj63M",
+          "scope": "The list begins at dimension one and includes dimension seven. No claim for dimension eight is included.",
+          "source_statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nFor $n=1,\\ldots,7$, the values of $a(n)$ are respectively $2,8,32,82,302,1238,7792$."
+        },
+        "dependencies": "Finite sets, power sets, finite sums, primality and remainders.",
+        "domains": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+        "evidence": {
+          "audit_sha256": "282349e525e6ae66a45bb0b77a8484960f19894acb5a7b5400b6ff6d5759f81a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "cee2a2fe4ecba4702c700b9e83a3f5dabcdb01c9e185c546ece81e57ff03985a"
+        },
+        "nonvacuity": "The two axes of lengths two and six give four distinct offsets that become prime after a shift of five.",
+        "preparer": "site-publication-3e1acc8b0bce5e9af9dfffe5a172d72ed8aa9a3d",
+        "reviewer": "site-review-z6z8CExbFW9x4Ph141VyqiRFd2F6wB9zbjquo1vj63M",
+        "source_sha256": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643",
+        "target_digest": "a1fbc7616ccd0b7be25049147acc9dcc83b515b720c57e5f66b95c1e175123cf"
+      },
+      "source": {
+        "authors": [
+          "Jacek Szymkowiak"
+        ],
+        "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines two and three, the first seven minimum diameters.",
+        "path": "README.md",
+        "prior_credit": "Jacek Szymkowiak established the seven minimum diameters by exhaustive search in Minimal admissible Hilbert cubes.",
+        "revision": "3e1acc8b0bce5e9af9dfffe5a172d72ed8aa9a3d",
+        "sha256": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643"
+      },
+      "state": "ready",
+      "target_digest": "a1fbc7616ccd0b7be25049147acc9dcc83b515b720c57e5f66b95c1e175123cf"
     }
   }
 }
