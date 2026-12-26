@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "positive integers s(1) < ... < s(n)",
+      "id": "axes",
+      "lean_fragment": "A.card = n ∧ 0 ∉ A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "subset sums",
+      "id": "sums",
+      "lean_fragment": "A.powerset.image (fun T => ∑ x ∈ T, x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "all 2^n subset sums are distinct",
+      "id": "distinct",
+      "lean_fragment": "(cubeSums A).card = 2 ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every prime p, they miss at least one residue class modulo p",
+      "id": "admissible",
+      "lean_fragment": "∀ p : ℕ, p.Prime → ∃ r < p, ∀ h ∈ cubeSums A, h % p ≠ r",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "s(1) + ... + s(n)",
+      "id": "width",
+      "lean_fragment": "∑ x ∈ A, x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2,8,32,82,302,1238,7792",
+      "id": "list",
+      "lean_fragment": "2,8,32,82,302,1238,7792",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Minimum diameter",
+      "id": "attain",
+      "lean_fragment": "∃ A : Finset ℕ, cubeAdmissible (i.val + 1) A ∧ cubeWidth A = cubeDiameters.get i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "least",
+      "id": "least",
+      "lean_fragment": "cubeDiameters.get i ≤ cubeWidth B",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-3e1acc8b0bce5e9af9dfffe5a172d72ed8aa9a3d",
+  "reading": {
+    "en": {
+      "contribution": "Each listed value requires a construction and the exclusion of every smaller diameter.",
+      "credit": "Jacek Szymkowiak established the seven minimum diameters by exhaustive search in Minimal admissible Hilbert cubes.",
+      "motivation": "Two axes already constrain four offsets. How far apart must the extreme sums be as the number of axes grows?",
+      "statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nFor $n=1,\\ldots,7$, the values of $a(n)$ are respectively $2,8,32,82,302,1238,7792$.",
+      "title": "Minimum diameters of admissible Hilbert cubes through dimension seven"
+    },
+    "zh": {
+      "contribution": "每个数值都需要给出达到它的例子，并排除更小的直径。",
+      "credit": "Jacek Szymkowiak 在《Minimal admissible Hilbert cubes》中通过穷举确定了第一至第七维的最小直径。",
+      "motivation": "两根轴就能决定四个偏移量。增加轴数时，两个极端的子集和至少相距多远？",
+      "statement": "设 $n\\ge1$，$A$ 是由 $n$ 个正整数组成的集合。记 $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$，要求 $|H(A)|=2^n$。若对每个素数 $p$，$H(A)$ 至少漏掉一个模 $p$ 的剩余类，就称这个立方体可容许。记这类可容许立方体的最小直径 $\\sum_{x\\in A}x$ 为 $a(n)$。\n\n当 $n=1,\\ldots,7$ 时，$a(n)$ 依次为 $2,8,32,82,302,1238,7792$。",
+      "title": "前七维可容许希尔伯特立方体的最小直径"
+    }
+  },
+  "repository": "lean4human/L4H-20261226-032113-E4FB-SzymkowiakMinimumAdmissibleCubeDiameters",
+  "review_scope": {
+    "boundary_cases": "The list begins at dimension one and includes dimension seven. No claim for dimension eight is included.",
+    "correspondence": {
+      "conclusion": "Each of the seven diameters is attained and bounds all eligible diameters below.",
+      "correspondence": "The position in the list plus one is the dimension. Each row requires an admissible witness and a lower bound on every admissible set of axes.",
+      "definitions": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+      "hypotheses": "The empty sum is $0$. Axes are distinct positive integers, listed in increasing order. A missing residue may depend on $p$.",
+      "reviewer": "site-review-z6z8CExbFW9x4Ph141VyqiRFd2F6wB9zbjquo1vj63M",
+      "scope": "The list begins at dimension one and includes dimension seven. No claim for dimension eight is included.",
+      "source_statement": "For $n\\ge1$ let $A$ be a set of $n$ positive integers. Write $H(A)=\\{\\sum_{x\\in T}x:T\\subseteq A\\}$. Require $|H(A)|=2^n$. Call the cube admissible if for every prime $p$ at least one residue modulo $p$ is absent from $H(A)$. Write $a(n)$ for the least diameter $\\sum_{x\\in A}x$ of such an admissible cube.\n\nFor $n=1,\\ldots,7$, the values of $a(n)$ are respectively $2,8,32,82,302,1238,7792$."
+    },
+    "dependencies": "Finite sets, power sets, finite sums, primality and remainders.",
+    "domains": "Positive dimensions, finite sets of distinct positive integer axes, distinct subset sums, and a missing residue for each prime in the admissibility test.",
+    "nonvacuity": "The two axes of lengths two and six give four distinct offsets that become prime after a shift of five.",
+    "preparer": "site-publication-3e1acc8b0bce5e9af9dfffe5a172d72ed8aa9a3d",
+    "reviewer": "site-review-z6z8CExbFW9x4Ph141VyqiRFd2F6wB9zbjquo1vj63M",
+    "source_sha256": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643",
+    "target_digest": "a1fbc7616ccd0b7be25049147acc9dcc83b515b720c57e5f66b95c1e175123cf"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jacek Szymkowiak"
+    ],
+    "locator": "Jacek Szymkowiak, OEIS A398220, revision twenty one, lines two and three, the first seven minimum diameters.",
+    "path": "README.md",
+    "prior_credit": "Jacek Szymkowiak established the seven minimum diameters by exhaustive search in Minimal admissible Hilbert cubes.",
+    "revision": "3e1acc8b0bce5e9af9dfffe5a172d72ed8aa9a3d",
+    "sha256": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643"
+  },
+  "source_digest": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643",
+  "sources": {
+    "README.md": {
+      "sha256": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Finset.Powerset\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Nat.Prime.Basic\n\ndef cubeSums (A : Finset ℕ) : Finset ℕ :=\n  A.powerset.image (fun T => ∑ x ∈ T, x)\n\ndef cubeAxes (n : ℕ) (A : Finset ℕ) : Prop :=\n  A.card = n ∧ 0 ∉ A ∧ (cubeSums A).card = 2 ^ n\n\ndef cubeAdmissible (n : ℕ) (A : Finset ℕ) : Prop :=\n  cubeAxes n A ∧ ∀ p : ℕ, p.Prime → ∃ r < p, ∀ h ∈ cubeSums A, h % p ≠ r\n\ndef cubeWidth (A : Finset ℕ) : ℕ := ∑ x ∈ A, x\n\ndef cubeDiameters : List ℕ := [2,8,32,82,302,1238,7792]\n\ndef wishpool_target_prop : Prop :=\n  ∀ i : Fin cubeDiameters.length,\n    (∃ A : Finset ℕ, cubeAdmissible (i.val + 1) A ∧ cubeWidth A = cubeDiameters.get i) ∧\n    ∀ B : Finset ℕ, cubeAdmissible (i.val + 1) B → cubeDiameters.get i ≤ cubeWidth B\n",
+    "state": "preparing",
+    "target_digest": "a1fbc7616ccd0b7be25049147acc9dcc83b515b720c57e5f66b95c1e175123cf"
+  },
+  "target_id": "proposition"
+}
