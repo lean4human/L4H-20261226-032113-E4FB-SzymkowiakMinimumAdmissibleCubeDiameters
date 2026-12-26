@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension-one set has one positive axis and the stated claims do not need dimension zero.",
+      "clause": "axes",
+      "conclusion": "Every eligible list gives one set and every eligible set has a unique increasing list.",
+      "definitions": "A finite set records distinct axes and excludes zero separately.",
+      "dependencies": "The finite set cardinality and membership encode the ordering-free version of the source.",
+      "hypotheses": "Natural entries with zero excluded are positive and can be sorted increasingly.",
+      "nonvacuity": "The axis two is an explicit legal one-dimensional input.",
+      "quantifiers": "Each quantified finite set has precisely the dimension specified at its use.",
+      "scope_and_credit": "The source defining line uses positive strictly increasing axes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset contributes zero and the full subset contributes the total.",
+      "clause": "sums",
+      "conclusion": "Its elements are precisely all subsets' sums with no shift added.",
+      "definitions": "The image of the power set records each natural value once.",
+      "dependencies": "The Lean power set membership theorem identifies its elements with subsets.",
+      "hypotheses": "Both the full set and the empty set are included in the domain.",
+      "nonvacuity": "For axes two and six it gives the four offsets zero, two, six and eight.",
+      "quantifiers": "One sum is computed for every subset of the particular axis set.",
+      "scope_and_credit": "This is the unshifted cube in the explanation immediately after the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton positive axis gives two sums, including the zero offset.",
+      "clause": "distinct",
+      "conclusion": "Coinciding sums from distinct subsets are excluded by the cardinality equality.",
+      "definitions": "The image has the same cardinality as the domain exactly when summing is injective.",
+      "dependencies": "The precise Finset card-image and card-powerset facts give equivalence to injectivity.",
+      "hypotheses": "The domain cardinality is two to the dimension since the axis cardinality is fixed.",
+      "nonvacuity": "The three axes two, twelve and eighteen have all eight distinct sums.",
+      "quantifiers": "The condition counts the image of all subsets for the same axis set.",
+      "scope_and_credit": "The fixed definition explicitly requires all subset sums to be distinct.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A prime above the image size has a missing remainder by cardinality alone.",
+      "clause": "admissible",
+      "conclusion": "The modular image is not the entire residue system for any prime.",
+      "definitions": "The candidate remainder is a natural less than the prime.",
+      "dependencies": "The finite range of natural representatives encodes all residue classes modulo the prime.",
+      "hypotheses": "Each set element is required to have a different remainder from that fixed candidate.",
+      "nonvacuity": "For the singleton axis two, the offsets zero and two miss the odd remainder modulo two.",
+      "quantifiers": "Each prime modulus has its own existential missing remainder.",
+      "scope_and_credit": "This is the same admissibility condition used in Szymkowiak's definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Translating a cube changes neither the axis set nor the difference between extrema.",
+      "clause": "width",
+      "conclusion": "The total equals the difference between the two extrema of the offsets.",
+      "definitions": "Width is defined by summing the positive axes once each.",
+      "dependencies": "Monotonicity of a sum of nonnegative terms proves the extremal formula.",
+      "hypotheses": "Positivity makes the empty and full subset sums the minimum and the maximum.",
+      "nonvacuity": "Axes two and six give width eight, attained by the full subset offset.",
+      "quantifiers": "The total is taken over the same finite axis set used to form the cube.",
+      "scope_and_credit": "The diameter formula is stated in the fixed entry and its later paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension one has width two and dimension seven has width 7792.",
+      "clause": "list",
+      "conclusion": "All seven values appear in the frozen data in the order of their dimensions.",
+      "definitions": "The natural dimension is the finite list index increased by one.",
+      "dependencies": "The later paper's theorem and table independently identify the same ordered values.",
+      "hypotheses": "The prescribed rows all concern the same admissible nondegenerate cube definition.",
+      "nonvacuity": "The source list matches the widths computed from all seven stated axis sets.",
+      "quantifiers": "There is one numerical row for each of the seven finite indices.",
+      "scope_and_credit": "These seven values are printed in the first data row of the fixed edition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The one-dimensional witness is the axis two and its total is two.",
+      "clause": "attain",
+      "conclusion": "Each entry is a feasible diameter and not merely a proposed lower bound.",
+      "definitions": "The existential witness satisfies admissibility and has exactly the tabulated width.",
+      "dependencies": "Only primes no greater than the subset-sum count need to be tested for each witness.",
+      "hypotheses": "The stated axis set is subject to positivity and distinctness as well as the residue test.",
+      "nonvacuity": "Complete subset-sum and residue enumeration checks each of the seven stated witnesses.",
+      "quantifiers": "Each prescribed dimension must have an actual witness axis set.",
+      "scope_and_credit": "The witnesses are listed in the original comment and Table 1 of the later paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality is allowed and its existence is enforced by the separate witness clause.",
+      "clause": "least",
+      "conclusion": "Every admissible width is at least the tabulated value.",
+      "definitions": "The objective on competitors is the same total of the chosen axes.",
+      "dependencies": "The finite search excludes larger first-axis choices by the minimum possible sum.",
+      "hypotheses": "Ineligible sets are outside this comparison and cannot lower the value.",
+      "nonvacuity": "The exact search finds one set within each respective claimed bound.",
+      "quantifiers": "The lower bound applies to every competing admissible axis set of that dimension.",
+      "scope_and_credit": "This encodes the least diameter in the defining entry and theorem 4.1 of the later paper.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "cee2a2fe4ecba4702c700b9e83a3f5dabcdb01c9e185c546ece81e57ff03985a",
+  "repository": "lean4human/L4H-20261226-032113-E4FB-SzymkowiakMinimumAdmissibleCubeDiameters",
+  "reviewer_operation": "site-review-z6z8CExbFW9x4Ph141VyqiRFd2F6wB9zbjquo1vj63M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit checks the entire proposition, with the same domain, witnesses, boundary cases and minimum scope in the fixed source, translations and Lean. All seven width and axis entries match the fixed data and the later paper's Theorem 4.1 and Table 1. I ran the author's reference C code for every dimension through six. An independent search extended this through dimension seven, finding exactly one admissible set at or below each claimed width. The independent code retains the prefix collision and modular conditions and skips only impossible extensions.",
+  "source_digest": "719d33e691161bcfcf13b898a6e0fcf21d25ef711aec590e764be925e352a643",
+  "target_id": "proposition"
+}
